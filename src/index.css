@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Latin-only subsets, so the single-file build stays light */
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@theme {
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f3f0e8;
+  --color-paper-2: #ebe7dc;
+  --color-paper-3: #ddd8ca;
+  --color-ink: #141a15;
+  --color-forest: #1b2a20;
+  --color-forest-2: #24372a;
+  --color-forest-3: #2f4637;
+  --color-moss: #5f7c55;
+  --color-sage: #a9b8a0;
+  --color-bark: #6d5440;
+  --color-ember: #c25a24;
+
+  /* Layered, transparent shadows in place of hard borders */
+  --shadow-ring:
+    0 0 0 1px rgb(20 26 21 / 0.07), 0 1px 2px -1px rgb(20 26 21 / 0.07),
+    0 2px 4px 0 rgb(20 26 21 / 0.04);
+  --shadow-ring-lg:
+    0 0 0 1px rgb(20 26 21 / 0.1), 0 1px 2px -1px rgb(20 26 21 / 0.1),
+    0 3px 8px -1px rgb(20 26 21 / 0.08), 0 12px 24px -8px rgb(20 26 21 / 0.08);
+  --shadow-float:
+    0 0 0 1px rgb(20 26 21 / 0.06), 0 2px 4px -1px rgb(20 26 21 / 0.06),
+    0 8px 24px -6px rgb(20 26 21 / 0.14);
+  --shadow-hairline:
+    0 1px 0 0 rgb(20 26 21 / 0.12);
+  --shadow-btn:
+    0 0 0 1px rgb(8 14 10 / 0.9), inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+    0 1px 2px 0 rgb(8 14 10 / 0.3), 0 4px 10px -4px rgb(8 14 10 / 0.4);
+  --shadow-btn-hover:
+    0 0 0 1px rgb(8 14 10 / 0.9), inset 0 1px 0 0 rgb(255 255 255 / 0.18),
+    0 2px 4px 0 rgb(8 14 10 / 0.35), 0 8px 16px -4px rgb(8 14 10 / 0.5);
+  --shadow-btn-light:
+    0 0 0 1px rgb(255 255 255 / 0.4), 0 1px 2px 0 rgb(0 0 0 / 0.2),
+    0 4px 12px -4px rgb(0 0 0 / 0.35);
+  --shadow-dark-ring:
+    0 0 0 1px rgb(255 255 255 / 0.09), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-hairline-top: inset 0 1px 0 0 rgb(20 26 21 / 0.12);
+  --shadow-hairline-top-dark: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  --shadow-hairline-bottom: 0 1px 0 0 rgb(20 26 21 / 0.12);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    /* crispy text */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* text wrapping */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: 400;
+  }
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  /* subtle outline on every image, so edges hold up on any background */
+  img {
+    outline: 1px solid rgb(20 26 21 / 0.1);
+    outline-offset: -1px;
+    display: block;
+  }
+  .on-dark img {
+    outline-color: rgb(255 255 255 / 0.12);
+  }
+
+  ::selection {
+    background: rgb(194 90 36 / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Dim sibling rows on hover (pointer devices only) */
+  @media (hover: hover) {
+    .dim-siblings > .dim-item {
+      transition: opacity 250ms var(--ease-out-quint);
+    }
+    .dim-siblings:hover > .dim-item:not(:hover) {
+      opacity: 0.42;
+    }
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.75rem 0.875rem;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-ring);
+    transition:
+      box-shadow 180ms ease-out,
+      background-color 180ms ease-out;
+  }
+  .field::placeholder {
+    color: rgb(20 26 21 / 0.38);
+  }
+  .field:hover {
+    box-shadow: var(--shadow-ring-lg);
+  }
+  .field:focus {
+    outline: none;
+    box-shadow:
+      0 0 0 1px var(--color-forest),
+      0 0 0 4px rgb(95 124 85 / 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
