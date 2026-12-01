@@ -12,10 +12,6 @@ const STEPS = [
     body: "Protected status, nesting and roosting, root zones. We find out what must be safeguarded first.",
   },
   {
-    title: "Written plan",
-    body: "Method, drop zones and timing, agreed with you in writing. Permissions confirmed before we start.",
-  },
-  {
     title: "The felling",
     body: "A trained crew works to the plan, with retained trees fenced and the site controlled throughout.",
   },
@@ -38,14 +34,14 @@ export function Process() {
           </div>
           <Reveal delay={0.15} className="lg:col-span-4">
             <p className="max-w-[40ch] text-base leading-[1.7] text-ink/68 lg:ml-auto">
-              Five steps, the same on every site, whether it is one tree in a back garden
+              Four steps, the same on every site, whether it is one tree in a back garden
               or a whole plot.
             </p>
           </Reveal>
         </div>
 
         <Stagger
-          className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:mt-20 lg:grid-cols-5"
+          className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:mt-20 lg:grid-cols-4"
           gap={0.1}
         >
           {STEPS.map((s, i) => (

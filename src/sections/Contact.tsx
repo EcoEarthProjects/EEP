@@ -20,7 +20,7 @@ const DETAILS = [
   {
     icon: MapPin,
     k: "Where we work",
-    v: "Give us your postcode and we will confirm we cover you.",
+    v: "The South Coast",
     href: undefined,
     mono: false,
   },

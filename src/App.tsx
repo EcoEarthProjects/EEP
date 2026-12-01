@@ -4,6 +4,7 @@ import { Hero } from "./sections/Hero";
 import { Statement } from "./sections/Statement";
 import { Services } from "./sections/Services";
 import { Protection } from "./sections/Protection";
+import { ProtectedTrees } from "./sections/ProtectedTrees";
 import { Process } from "./sections/Process";
 import { Clients } from "./sections/Clients";
 import { Faq } from "./sections/Faq";
@@ -19,6 +20,7 @@ export default function App() {
         <Statement />
         <Services />
         <Protection />
+        <ProtectedTrees />
         <Process />
         <Clients />
         <Faq />

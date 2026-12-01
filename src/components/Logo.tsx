@@ -1,8 +1,5 @@
-import { useId } from "react";
-
 /** Clean growth rings — no notch, just precision. */
-export function LogoMark({ className = "size-8" }: { className?: string }) {
-  const id = useId();
+export function LogoMark({ className = "size-7 sm:size-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
       <g stroke="currentColor" strokeWidth="1.6">
@@ -15,13 +12,25 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({
+  light = false,
+  compact = false,
+}: {
+  light?: boolean;
+  compact?: boolean;
+}) {
   return (
     <span
-      className={`inline-flex items-center gap-3 ${light ? "text-paper" : "text-forest"}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap ${
+        compact ? "gap-2.5" : "gap-2.5 sm:gap-3"
+      } ${light ? "text-paper" : "text-forest"}`}
     >
-      <LogoMark />
-      <span className="font-serif text-[1.4rem] font-medium tracking-[-0.02em] leading-tight">
+      <LogoMark className={compact ? "size-6" : "size-7 sm:size-8"} />
+      <span
+        className={`font-serif font-medium leading-tight tracking-[-0.02em] ${
+          compact ? "text-[1.125rem]" : "text-[1.2rem] sm:text-[1.35rem]"
+        }`}
+      >
         Eco Earth Projects
       </span>
     </span>
