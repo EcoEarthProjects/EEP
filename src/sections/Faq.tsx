@@ -17,10 +17,6 @@ const FAQS = [
     body: "Give us the address when you enquire and we will help you find out what applies before anything is quoted or planned. It is the first thing we check on every site.",
   },
   {
-    title: "Can you work where machinery can’t reach?",
-    body: "Yes. We choose the method from the access: ground-based felling in open sites, or climbing and sectional dismantling where space is tight or there are buildings, lines or retained trees nearby.",
-  },
-  {
     title: "What happens to the timber and brash?",
     body: "However you prefer. We can clear it all, or leave logs and brash on site as habitat piles, which is good for wildlife and saves on removal.",
   },

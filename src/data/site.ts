@@ -1,10 +1,9 @@
 // Single source of truth for contact details.
-// Replace these placeholders with the client's real details.
 export const SITE = {
   name: "Eco Earth Projects",
-  phone: "01234 567 890",
-  phoneHref: "tel:+441234567890",
-  email: "hello@ecoearthprojects.co.uk",
+  phone: "+27 82 385 1349",
+  phoneHref: "tel:+27823851349",
+  email: "ecoearthprojects.info@gmail.com",
 };
 
 export const NAV = [

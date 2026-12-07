@@ -18,10 +18,6 @@ const ITEMS = [
     title: "Ground, roots & surroundings",
     body: "Controlled drop zones, ground protection and careful rigging keep roots, hedgerows, neighbouring trees and structures undisturbed, and the site recovers well after we have gone.",
   },
-  {
-    title: "A plan you can put in writing",
-    body: "A method statement and site plan are agreed before the first cut, and permissions are confirmed up front. You have a clear record of what was done and why, which protects the trees and protects you.",
-  },
 ];
 
 export function Protection() {
@@ -70,15 +66,6 @@ export function Protection() {
               </Reveal>
               <Reveal delay={0.1}>
                 <Accordion items={ITEMS} dark numbered />
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <blockquote className="mt-14 flex gap-5">
-                  <span className="mt-2 h-14 w-px shrink-0 bg-ember" aria-hidden="true" />
-                  <p className="font-serif text-[1.75rem] leading-[1.18] tracking-[-0.02em] text-paper md:text-[2.15rem]">
-                    If we can’t do it safely, we won’t do it. <em className="text-sage">That includes saying no.</em>
-                  </p>
-                </blockquote>
               </Reveal>
             </div>
           </div>

@@ -13,11 +13,7 @@ const CLIENTS = [
   },
   {
     title: "Developers & builders",
-    body: "Clearance ahead of construction, with protected trees fenced and surveys respected from day one.",
-  },
-  {
-    title: "Councils & housing providers",
-    body: "Reliable, well-documented works on public and managed land, with a clear record of every decision.",
+    body: "Clearance ahead of construction, with surveys respected from day one.",
   },
 ];
 

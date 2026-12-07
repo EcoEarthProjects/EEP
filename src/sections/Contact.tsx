@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Mail, MapPin, Phone } from "lucide-react";
-import { Button, Container, Eyebrow } from "../components/ui";
+import { Button, ButtonLink, Container, Eyebrow } from "../components/ui";
 import { EASE, Reveal, SplitText } from "../components/motion";
 import { SITE } from "../data/site";
 import { cn } from "../utils/cn";
@@ -28,15 +28,28 @@ const DETAILS = [
 
 export function Contact() {
   const [sent, setSent] = useState(false);
+  const [gmailUrl, setGmailUrl] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [prot, setProt] = useState<Protected>("unsure");
+  const [draft, setDraft] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    address: "",
+    details: "",
+  });
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
+    const name = get("name");
     const phone = get("phone");
     const email = get("email");
+    const address = get("address");
+    const details = get("details");
+
+    setDraft({ name, phone, email, address, details });
 
     if (!phone && !email) {
       setError("Add a phone number or an email so we can get back to you.");
@@ -46,18 +59,29 @@ export function Contact() {
 
     const label = OPTIONS.find((o) => o.value === prot)?.label;
     const body = [
-      `Name: ${get("name")}`,
+      `Name: ${name}`,
       `Phone: ${phone || "-"}`,
       `Email: ${email || "-"}`,
-      `Site address / postcode: ${get("address") || "-"}`,
+      `Site address / postcode: ${address || "-"}`,
       `Protected trees or wildlife on or near the site: ${label}`,
       "",
-      get("details"),
+      details,
     ].join("\n");
 
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
-      `Site visit request from ${get("name")}`,
-    )}&body=${encodeURIComponent(body)}`;
+    const subject = `Site visit request from ${name}`;
+    const composeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      SITE.email,
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    const link = document.createElement("a");
+    link.href = composeUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setGmailUrl(composeUrl);
     setSent(true);
   }
 
@@ -146,6 +170,7 @@ export function Contact() {
                               name="name"
                               required
                               autoComplete="name"
+                              defaultValue={draft.name}
                               className="field"
                               placeholder="Full name"
                             />
@@ -157,6 +182,7 @@ export function Contact() {
                               type="tel"
                               autoComplete="tel"
                               inputMode="tel"
+                              defaultValue={draft.phone}
                               className="field tabular-nums"
                               placeholder="Best number to reach you"
                             />
@@ -169,6 +195,7 @@ export function Contact() {
                             name="email"
                             type="email"
                             autoComplete="email"
+                            defaultValue={draft.email}
                             className="field"
                             placeholder="you@example.com"
                           />
@@ -179,6 +206,7 @@ export function Contact() {
                             id="address"
                             name="address"
                             autoComplete="street-address"
+                            defaultValue={draft.address}
                             className="field"
                             placeholder="Where are the trees?"
                           />
@@ -225,6 +253,7 @@ export function Contact() {
                             id="details"
                             name="details"
                             rows={4}
+                            defaultValue={draft.details}
                             className="field resize-y"
                             placeholder="How many trees, roughly how tall, what is nearby, and anything we should know."
                           />
@@ -276,11 +305,11 @@ export function Contact() {
                           <Check className="size-6" strokeWidth={1.75} />
                         </motion.span>
                         <h3 className="font-serif text-[2rem] leading-[1.1] tracking-[-0.02em]">
-                          Your message is ready to send.
+                          Your message is ready in Gmail.
                         </h3>
                         <p className="max-w-[44ch] text-base leading-[1.7] text-ink/70">
-                          We have opened your email app with everything filled in. Just press
-                          send. If nothing opened, email us at{" "}
+                          We have opened Gmail with everything filled in—just review and press
+                          Send. If Gmail didn&apos;t open automatically, click below, email us at{" "}
                           <a
                             className="font-medium text-forest underline decoration-forest/25 underline-offset-4 hover:decoration-forest"
                             href={`mailto:${SITE.email}`}
@@ -296,9 +325,24 @@ export function Contact() {
                           </a>
                           .
                         </p>
-                        <Button variant="secondary" onClick={() => setSent(false)}>
-                          Edit details
-                        </Button>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <ButtonLink
+                            href={gmailUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            icon={
+                              <ArrowUpRight
+                                className="size-[18px] transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px"
+                                strokeWidth={1.75}
+                              />
+                            }
+                          >
+                            Open in Gmail
+                          </ButtonLink>
+                          <Button variant="secondary" onClick={() => setSent(false)}>
+                            Edit details
+                          </Button>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>

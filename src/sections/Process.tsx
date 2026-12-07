@@ -9,11 +9,11 @@ const STEPS = [
   },
   {
     title: "Protection check",
-    body: "Protected status, nesting and roosting, root zones. We find out what must be safeguarded first.",
+    body: "Protected status and root zones. We find out what must be safeguarded first.",
   },
   {
     title: "The felling",
-    body: "A trained crew works to the plan, with retained trees fenced and the site controlled throughout.",
+    body: "A trained crew works to the plan, with the site controlled throughout.",
   },
   {
     title: "Clear & leave",

@@ -23,11 +23,6 @@ const SERVICES = [
     body: "Selective felling ahead of building, access or land management, planned around what is protected on the site and not just what is in the way.",
     tags: ["Developers", "Landowners"],
   },
-  {
-    title: "Felling beside protected trees",
-    body: "Works next to protected trees, hedgerows and habitat, with canopies and root zones safeguarded and nesting wildlife left undisturbed. This is where our care shows most.",
-    tags: ["Protected sites", "Habitat"],
-  },
 ];
 
 export function Services() {

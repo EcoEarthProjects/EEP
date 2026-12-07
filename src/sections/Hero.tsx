@@ -7,7 +7,7 @@ import { Container, ButtonLink } from "../components/ui";
 import { EASE, SplitText, Stagger, StaggerItem } from "../components/motion";
 
 const FACTS = [
-  { k: "Specialism", v: "Tree felling: straight, sectional and hazard removal." },
+  { k: "Specialism", v: "Tree felling: straight and sectional." },
   { k: "Guarantee", v: "Protected trees and wildlife kept safe, on every site." },
   { k: "Experience", v: "Many years in the field, on sites large and small." },
 ];
